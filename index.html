@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentor Guide - 4-Dars: Bir Zumda Integratsiyasi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #0F172A; color: #e2e8f0; font-family: 'Montserrat', sans-serif; scroll-behavior: smooth; }
+        .pdp-cyan { color: #00D1D1; }
+        .bg-pdp-cyan { background-color: #00D1D1; }
+        .border-pdp-cyan { border-color: #00D1D1; }
+
+        .glass-nav { background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0, 209, 209, 0.1); }
+        .timeline-container { position: relative; padding-left: 2.5rem; }
+        .timeline-line { position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, #00D1D1 0%, #1E293B 100%); }
+
+        .step-card { background: #1E293B; border: 1px solid #334155; transition: all 0.3s ease; position: relative; }
+        .step-card:hover { border-color: #00D1D1; box-shadow: 0 0 20px rgba(0, 209, 209, 0.05); transform: translateY(-2px); }
+        .step-dot { position: absolute; left: -2.9rem; top: 1.5rem; width: 16px; height: 16px; border-radius: 50%; background: #0F172A; border: 3px solid #00D1D1; z-index: 10; }
+
+        .teacher-tip { background: rgba(234, 179, 8, 0.1); border-left: 4px solid #eab308; padding: 1rem; border-radius: 0 8px 8px 0; margin: 1rem 0; }
+        .concept-badge { background: rgba(0, 209, 209, 0.1); color: #00D1D1; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: bold; text-transform: uppercase; }
+
+        .code-container { background: #000; border-radius: 8px; padding: 1.2rem; font-family: 'Fira Code', monospace; border: 1px solid #334155; font-size: 13px; line-height: 1.6; overflow-x: auto; }
+
+        /* Code highlight colors */
+        .c-keyword { color: #c678dd; }
+        .c-class { color: #e5c07b; }
+        .c-string { color: #98c379; }
+        .c-tag { color: #e06c75; }
+        .c-attr { color: #d19a66; }
+        .c-comment { color: #5c6370; font-style: italic; }
+        .c-dtl { color: #E8BF6A; font-weight: bold; }
+
+        .bg-grid-pattern { background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 20px 20px; }
+    </style>
+</head>
+<body class="min-h-screen bg-grid-pattern">
+
+    <!-- Header -->
+    <nav class="glass-nav fixed w-full top-0 z-50 h-16 flex items-center justify-between px-6 shadow-2xl">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-slate-800 border border-pdp-cyan flex items-center justify-center text-pdp-cyan shadow-[0_0_10px_rgba(0,209,209,0.2)]">
+                <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-white text-sm md:text-base leading-none">Mentor<span class="text-pdp-cyan">Guide</span></h1>
+                <p class="text-[10px] text-gray-500 uppercase tracking-widest mt-1">4-Dars: E-commerce Integratsiya</p>
+            </div>
+        </div>
+
+        <!-- PDP Junior Logo -->
+        <div class="flex items-center gap-2">
+            <div class="hidden md:flex flex-col text-right leading-none mr-2">
+                <span class="text-white font-black text-lg tracking-tighter">PDP</span>
+                <span class="text-pdp-cyan font-bold text-[10px] uppercase tracking-tighter">Junior</span>
+            </div>
+            <div class="w-10 h-10 bg-pdp-cyan rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(0,209,209,0.3)]">
+                <div class="w-6 h-3 bg-slate-900 rounded-full flex items-center justify-center gap-1">
+                    <span class="text-pdp-cyan text-[8px] font-bold">&gt;_</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-28 pb-20 px-4 md:px-8 max-w-4xl mx-auto">
+
+        <!-- Lesson Goal -->
+        <section class="mb-16 bg-gradient-to-br from-slate-800 to-slate-900 p-8 rounded-3xl border border-pdp-cyan/20 shadow-2xl relative overflow-hidden">
+            <i class="fas fa-shopping-cart absolute -right-10 -top-10 text-[200px] text-white/5 rotate-12"></i>
+
+            <h2 class="text-2xl font-bold text-white mb-4 flex items-center gap-3 relative z-10">
+                <i class="fas fa-bullseye text-pdp-cyan"></i> Dars Maqsadi
+            </h2>
+            <p class="text-gray-300 text-sm leading-relaxed mb-6 relative z-10">
+                Ushbu darsda o'quvchilar <b>"Bir Zumda"</b> nomli tayyor elektronika do'koni shablonini (HTML/CSS) olib, uni haqiqiy <b>Django loyihasiga</b> aylantiradilar. Asosiy maqsad: fayllarni to'g'ri taqsimlash, static fayllar bilan ishlash va Mahsulotlar hamda Blog qismlarini bazadan dinamik o'qib kelishni o'rgatishdir.
+            </p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 relative z-10">
+                <div class="text-center p-3 bg-slate-800/80 rounded-xl border border-slate-700">
+                    <i class="fas fa-hourglass-half text-pdp-cyan mb-2"></i>
+                    <span class="block text-[10px] text-gray-500 uppercase">Vaqt</span>
+                    <span class="text-sm font-bold text-white">120 daqiqa</span>
+                </div>
+                <div class="text-center p-3 bg-slate-800/80 rounded-xl border border-slate-700">
+                    <i class="fas fa-laptop-code text-purple-400 mb-2"></i>
+                    <span class="block text-[10px] text-gray-500 uppercase">Format</span>
+                    <span class="text-sm font-bold text-white">Nazariya + Amaliyot</span>
+                </div>
+                <div class="text-center p-3 bg-slate-800/80 rounded-xl border border-slate-700">
+                    <i class="fas fa-database text-green-400 mb-2"></i>
+                    <span class="block text-[10px] text-gray-500 uppercase">Asosiy Mavzu</span>
+                    <span class="text-sm font-bold text-white">Static Files & Baza</span>
+                </div>
+                <div class="text-center p-3 bg-slate-800/80 rounded-xl border border-slate-700">
+                    <i class="fas fa-bolt text-orange-400 mb-2"></i>
+                    <span class="block text-[10px] text-gray-500 uppercase">Asosiy Proyekt</span>
+                    <span class="text-sm font-bold text-white">Bir Zumda Shop</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Path -->
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+
+            <!-- STEP 1: Qiziqish uyg'otish -->
+            <div class="mb-12 relative">
+                <div class="step-dot border-orange-500"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl border-l-4 border-orange-500 shadow-xl">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="concept-badge text-orange-500 bg-orange-500/10">Slayd 1-2: Kirish (10 min)</span>
+                        <i class="fas fa-eye text-orange-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Loyihani ko'rsatish va Qiziqtirish</h3>
+                    <p class="text-sm text-gray-400 mb-4 leading-relaxed">
+                        Darsni to'g'ridan-to'g'ri kod yozishdan boshlamang! Avval o'quvchi (Student) saytidagi 2-slaydda berilgan "Bir Zumda" shablonini katta ekranda ko'rsating.
+                    </p>
+
+                    <div class="teacher-tip">
+                        <h4 class="text-yellow-500 font-bold text-xs mb-1 uppercase tracking-wider"><i class="fas fa-comment-dots"></i> Qanday tushuntiriladi:</h4>
+                        <p class="text-xs text-yellow-200/80">"Bolalar, qaranglar, frontenderlar bizga zo'r sayt yasab berishibdi. Lekin bu sayt 'o'lik' — tugmalari ishlamaydi, tovar qo'shib bo'lmaydi. Bugun sizlar backend dasturchi sifatida bunga 'jon' kiritasizlar. Python orqali admin paneldan tovar qo'shsak, aynan shu HTMLda paydo bo'ladigan qilamiz!"</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: Fayllar arxitekturasi -->
+            <div class="mb-12 relative">
+                <div class="step-dot border-blue-500"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl border-l-4 border-blue-500 shadow-xl">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="concept-badge text-blue-500 bg-blue-500/10">Slayd 3: Arxitektura (15 min)</span>
+                        <i class="fas fa-folder-tree text-blue-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Fayllarni to'g'ri joylashtirish</h3>
+                    <p class="text-sm text-gray-400 mb-4 leading-relaxed">
+                        O'quvchilarda oldindan <code>bir-zumda-online-shopping.zip</code> fayli bo'ladi. Ularga fayllarni Django strukturasiga ajratishni erinmay ko'rsatib bering.
+                    </p>
+
+                    <ul class="space-y-3 mb-6 text-[13px] text-gray-300">
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-arrow-right text-orange-500 mt-1"></i>
+                            <div>Barcha <code>.html</code> fayllarni <b>templates/</b> papkasiga tashlashni ayting.</div>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-arrow-right text-blue-500 mt-1"></i>
+                            <div>Barcha CSS, JS va Rasmlar (assets) ni <b>static/</b> papkasiga tashlashni qat'iy uqtiring.</div>
+                        </li>
+                    </ul>
+
+                    <div class="bg-blue-900/20 border border-blue-500/30 p-4 rounded-xl">
+                        <h4 class="text-blue-400 font-bold text-sm mb-2"><i class="fas fa-lightbulb"></i> Hayotiy o'xshatish:</h4>
+                        <p class="text-xs text-gray-300">"Templates papkasi bu saytning skeleti (suyaklari). Static papkasi esa saytning kiyimi va pardoz-andozi (CSS, rasmlar). Django har doim HTML ni bitta joydan, rasmlarni boshqa joydan qidiradi!"</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 3: Settings va URLS -->
+            <div class="mb-12 relative">
+                <div class="step-dot border-pdp-cyan"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl border-l-4 border-pdp-cyan shadow-xl">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="concept-badge text-pdp-cyan bg-pdp-cyan/10">Slayd 4-5: Sozlamalar (20 min)</span>
+                        <i class="fas fa-cogs text-pdp-cyan text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">settings.py va urls.py sirlari</h3>
+                    <p class="text-sm text-gray-400 mb-4 leading-relaxed">
+                        Endi Djangoga Static va Media fayllar qayerdaligini ko'rsatishimiz kerak. O'quvchilar Slayddagi <b>Nusxalash</b> tugmasi orqali kodni olib ishlatishlari mumkin.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-black/50 p-4 rounded-lg border border-slate-700">
+                            <h4 class="text-white text-xs font-bold mb-2">Static files (Bizning dizayn)</h4>
+                            <p class="text-[10px] text-gray-400">Bu dizayner bergan CSS va logotiplar. Faqat dasturchi o'zgartiradi.</p>
+                            <code class="text-[#E8BF6A] text-[10px] mt-2 block">STATICFILES_DIRS = [...]</code>
+                        </div>
+                        <div class="bg-black/50 p-4 rounded-lg border border-slate-700">
+                            <h4 class="text-white text-xs font-bold mb-2">Media files (Baza datasi)</h4>
+                            <p class="text-[10px] text-gray-400">Admin paneldan tovar qo'shganda yuklanadigan rasmlar. Dinamik o'zgaradi.</p>
+                            <code class="text-[#E8BF6A] text-[10px] mt-2 block">MEDIA_ROOT = os.path.join(...)</code>
+                        </div>
+                    </div>
+
+                    <div class="teacher-tip mt-4">
+                        <h4 class="text-yellow-500 font-bold text-xs mb-1 uppercase tracking-wider"><i class="fas fa-exclamation-triangle"></i> urls.py dagi Eslatma:</h4>
+                        <p class="text-xs text-yellow-200/80">urls.py ning oxiriga <code>+ static(settings.MEDIA_URL...)</code> yozish esdan chiqmasin! Buni tushuntirishda: "Agar shu kod bo'lmasa, Django admin paneldan yuklagan rasmimizni brauzerga ko'rsatmaydi, uni 'yashirin qulflab qo'yadi' " deng.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 4: Singan sayt fenomeni -->
+            <div class="mb-12 relative">
+                <div class="step-dot border-red-500"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl border-l-4 border-red-500 shadow-xl">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="concept-badge text-red-500 bg-red-500/10">Slayd 6-7: Jinja ulash (15 min)</span>
+                        <i class="fas fa-bug text-red-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">"Singan Sayt" effekti va uni tuzatish</h3>
+
+                    <p class="text-sm text-gray-400 mb-4">
+                        O'quvchilarga <code>runserver</code> qilishni ayting. Ular HTML ni ko'rishadi, lekin CSS ulanmagani uchun sayt xunuk holatda bo'ladi (Student slayd 6). Bu "Xatolik" ularning yodida saqlanib qoladi. Shundan so'ng Jinja teglari yordamida tuzatishni ko'rsating.
+                    </p>
+
+                    <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 mb-4">
+                        <div class="flex items-center gap-2 text-red-400 text-sm font-bold mb-2"><i class="fas fa-times-circle"></i> Xato ulash (Eski HTML):</div>
+                        <code class="text-xs text-gray-400 block mb-4">&lt;link href="assets/css/style.css"&gt;</code>
+
+                        <div class="flex items-center gap-2 text-green-400 text-sm font-bold mb-2"><i class="fas fa-check-circle"></i> To'g'ri (Jinja) ulash:</div>
+                        <code class="text-xs text-[#98c379] block">&lt;link href="<span class="c-dtl">{% static 'css/style.css' %}</span>"&gt;</code>
+                    </div>
+
+                    <div class="teacher-tip">
+                        <p class="text-xs text-yellow-200/80">Eng ko'p qilinadigan xato: <code>{% load static %}</code> faylning eng tepasida turishi shart! Agar u bo'lmasa `{% static %}` tegi ishlamasligini uqtiring.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 5: Mustaqil ish 1 va Backend ulash -->
+            <div class="mb-12 relative">
+                <div class="step-dot border-blue-400"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl border-l-4 border-blue-400 shadow-xl">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="concept-badge text-blue-400 bg-blue-400/10">Slayd 8-9: Dinamik Mahsulotlar (20 min)</span>
+                        <i class="fas fa-mobile-alt text-blue-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Mahsulotlarni Bazadan Chiqarish</h3>
+
+                    <p class="text-sm text-gray-400 mb-4 leading-relaxed">
+                        O'quvchilar "Mahsulotlar" sahifasining dizaynini <code>{% static %}</code> yordamida mustaqil tiklashadi. Keyin asosiy ishga o'tiladi: bazadan ma'lumot olish.
+                    </p>
+
+                    <div class="bg-black/50 p-4 rounded-lg border border-slate-700 mb-4">
+                        <h4 class="text-white text-xs font-bold mb-3 border-b border-slate-700 pb-2">Qanday ko'rsatma berasiz:</h4>
+                        <ol class="list-decimal pl-5 text-xs text-gray-300 space-y-2">
+                            <li>"HTML dagi 10 ta bir xil kartochkani toping".</li>
+                            <li>"9 tasini o'chirib tashlang, faqat bittasini qoldiring".</li>
+                            <li>"Qolgan 1 tasining tepasiga <code>{% for product in products %}</code>, pastiga esa <code>{% endfor %}</code> yozing".</li>
+                        </ol>
+                    </div>
+
+                    <div class="teacher-tip">
+                        <h4 class="text-yellow-500 font-bold text-xs mb-1 uppercase tracking-wider"><i class="fas fa-image"></i> Rasm uchun eslatma:</h4>
+                        <p class="text-xs text-yellow-200/80">Narx va nom chiqarish oson (<code>{{ product.title }}</code>), lekin rasm yo'lida <code>{{ product.image.url }}</code> dagi <b>.url</b> ni yozish hammadan esdan chiqadi. Shu joyiga qattiq e'tibor qarating!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 6: Blog sahifasi Integratsiyasi -->
+            <div class="mb-12 relative">
+                <div class="step-dot border-green-400"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl border-l-4 border-green-400 shadow-xl">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="concept-badge text-green-400 bg-green-400/10">Slayd 10: Mustaqil Ish 2 - Blog (15 min)</span>
+                        <i class="fas fa-blog text-green-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Blog sahifasini bazaga ulash (Takrorlash)</h3>
+
+                    <p class="text-sm text-gray-400 mb-4 leading-relaxed">
+                        Bu yerda o'quvchi xuddi "Mahsulotlar"da qilingan ishni, yangi turdagi Data (Maqola) bilan mustaqil qilishni o'rganadi.
+                    </p>
+
+                    <div class="flex flex-col md:flex-row gap-4 mb-4">
+                        <div class="flex-1 bg-slate-800 p-4 rounded-xl border border-slate-700">
+                            <h4 class="text-green-400 text-sm font-bold mb-2">1. Model yaratish</h4>
+                            <p class="text-[11px] text-gray-400">O'quvchiga models.py da maqola uchun <code>Post</code> yoki <code>Article</code> modeli yaratishni ayting (Rasm, sarlavha, kategoriya, sana, matn).</p>
+                        </div>
+                        <div class="flex-1 bg-slate-800 p-4 rounded-xl border border-slate-700">
+                            <h4 class="text-green-400 text-sm font-bold mb-2">2. Views.py da chaqirish</h4>
+                            <p class="text-[11px] text-gray-400"><code>blog.html</code> ni render qilish funksiyasida bazadagi barcha postlarni olib context orqali uzatishini tekshiring.</p>
+                        </div>
+                        <div class="flex-1 bg-slate-800 p-4 rounded-xl border border-slate-700">
+                            <h4 class="text-green-400 text-sm font-bold mb-2">3. HTML da aylantirish</h4>
+                            <p class="text-[11px] text-gray-400">Slayddagi rasmdagidek kartochkani <code>{% for post in posts %}</code> bilan o'rash va sarlavha, rasm (.url bilan) chiqarishini nazorat qiling.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 7: Uy ishi (3ta vazifa) -->
+            <div class="mb-4 relative">
+                <div class="step-dot border-pink-500"></div>
+                <div class="step-card p-6 md:p-8 rounded-2xl border-l-4 border-pink-500 shadow-xl bg-slate-800">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="concept-badge text-pink-500 bg-pink-500/10">Slayd 11: Uy ishi (15 min)</span>
+                        <i class="fas fa-tasks text-pink-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Uy ishlarini tushuntirish</h3>
+
+                    <p class="text-sm text-gray-400 mb-6">
+                        Ushbu modulda o'quvchilar juda katta integratsiya qildilar. Buni mustahkamlash uchun 11-slaydda 3 ta qat'iy uy ishi berilgan. Mentor sifatida bularni to'g'ri yetkazish muhim:
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Homework 1 -->
+                        <div class="border border-slate-600 bg-slate-900 p-5 rounded-xl text-left hover:border-blue-400 transition">
+                            <div class="text-blue-400 text-2xl mb-3"><i class="fas fa-sync-alt"></i></div>
+                            <h4 class="text-white text-sm font-bold mb-2">1. 3 marta qaytarish</h4>
+                            <p class="text-[11px] text-gray-400 mb-3">O'quvchilar bugungi yozilgan hamma narsani (models, views, static ulash) noldan yana 3 marta yozishi kerak.</p>
+                            <div class="text-[10px] text-blue-300 font-medium bg-blue-900/30 p-2 rounded">"Bolalar, bu sport zalidagi mashg'ulotga o'xshaydi. 1 marta ko'tarish bilan muskul chiqmaydi. Qo'lingiz kodga o'rganishi uchun 3 marta yozib .zip qilib menga tashlaysiz!"</div>
+                        </div>
+
+                        <!-- Homework 2 -->
+                        <div class="border border-slate-600 bg-slate-900 p-5 rounded-xl text-left hover:border-purple-400 transition">
+                            <div class="text-purple-400 text-2xl mb-3"><i class="fas fa-link"></i></div>
+                            <h4 class="text-white text-sm font-bold mb-2">2. Static & URL Links</h4>
+                            <p class="text-[11px] text-gray-400 mb-3">Loyihadagi BARCHA sahifalarni (Biz haqimizda, aloqa, h.k.) static fayllarini to'g'irlash va Navbardagi ssilkalarni bog'lash.</p>
+                            <div class="text-[10px] text-purple-300 font-medium bg-purple-900/30 p-2 rounded">"Saytda qayerini bossam ham boshqa sahifaga o'tishi kerak. Navbardagi oddiy href ni emas, <code>href="{% url 'sahifa_nomi' %}"</code> ishlating!"</div>
+                        </div>
+
+                        <!-- Homework 3 -->
+                        <div class="border border-slate-600 bg-slate-900 p-5 rounded-xl text-left hover:border-orange-400 transition">
+                            <div class="text-orange-400 text-2xl mb-3"><i class="fas fa-database"></i></div>
+                            <h4 class="text-white text-sm font-bold mb-2">3. Aloqa formasi (POST)</h4>
+                            <p class="text-[11px] text-gray-400 mb-3">aloqa.html dagi xabar yuborish formasini ishlashini ta'minlash va kelgan ma'lumotni DataBase'ga yozib qo'yish.</p>
+                            <div class="text-[10px] text-orange-300 font-medium bg-orange-900/30 p-2 rounded">"Formaga POST yozganda ichiga albatta qo'riqchi — <code>{% csrf_token %}</code> qo'shishni unutmang. Bo'lmasa Django xabar yuborishga ruxsat bermaydi!"</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 text-center bg-green-900/20 border border-green-500/30 p-4 rounded-xl">
+                        <p class="text-sm text-green-400 font-bold tracking-widest uppercase"><i class="fas fa-heart text-red-500 mr-2"></i> Mentor uchun tilak: Dars oxirida o'quvchilarni bugungi qilgan ajoyib ishlari bilan albatta maqtang!</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="py-10 text-center text-gray-600 text-[10px] tracking-[0.2em] border-t border-slate-800 uppercase">
+        &copy; 2026 PDP Junior Academy | Teacher's Manual
+    </footer>
+
+</body>
+</html>
